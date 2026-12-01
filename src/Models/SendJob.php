@@ -169,7 +169,7 @@ class SendJob extends Model
     {
         static::saving(function (SendJob $model) {
             if ($model->failed === null && $model->status_code) {
-                $model->failed = ! ($model->status_code >= 200 && $model->status_code < 300);
+                $model->failed = $model->status_code < 200 || $model->status_code >= 300;
             }
         });
     }
