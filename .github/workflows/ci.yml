@@ -47,7 +47,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Composer packages 📦
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-${{ runner.os }}-php${{ matrix.php }}-laravel${{ matrix.laravel }}-${{ matrix.stability }}-${{ hashFiles('composer.json') }}
@@ -86,7 +86,7 @@ jobs:
           tools: composer:v2
 
       - name: Cache Composer packages 📦
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: vendor
           key: vendor-${{ runner.os }}-php8.4-${{ hashFiles('composer.lock') }}
@@ -108,7 +108,7 @@ jobs:
           tools: composer:v2
 
       - name: Cache Composer packages 📦
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: vendor
           key: vendor-${{ runner.os }}-php8.4-${{ hashFiles('composer.lock') }}
@@ -130,7 +130,7 @@ jobs:
           tools: composer:v2
 
       - name: Cache Composer packages 📦
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: vendor
           key: vendor-${{ runner.os }}-php8.4-${{ hashFiles('composer.lock') }}
@@ -152,7 +152,7 @@ jobs:
           tools: composer:v2
 
       - name: Cache Composer packages 📦
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: vendor
           key: vendor-${{ runner.os }}-php8.4-${{ hashFiles('composer.lock') }}
