@@ -24,12 +24,12 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 9
+          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -37,18 +37,16 @@ jobs:
 
       - name: Create Release Pull Request
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          title: "chore: version packages"
-          commit: "chore: version packages"
-          version: pnpm changeset version
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          pr-title: "chore: version packages"
+          commit-message: "chore: version packages"
+          version-script: pnpm changeset version
 
       - name: Check if Version Packages PR was merged
         id: check
         run: |
-          if [ "${{ steps.changesets.outputs.hasChangesets }}" = "false" ]; then
+          if [ "${{ steps.changesets.outputs.has-changesets }}" = "false" ]; then
             VERSION=$(node -p "require('./package.json').version")
             if ! git ls-remote --tags origin "refs/tags/v${VERSION}" | grep -q .; then
               echo "should_release=true" >> "$GITHUB_OUTPUT"
